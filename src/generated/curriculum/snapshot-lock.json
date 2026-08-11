@@ -1,0 +1,18 @@
+{
+  "doNotEdit": true,
+  "schemaVersion": "1.0.0",
+  "contentVersion": "0.1.0-alpha.0",
+  "catalogSha256": "25fc8b2ddeafedb8d67ce688746a0185d41453268963866f17b2f1faad147cba",
+  "manifestSha256": "d51fc65e99a1d0e2305d7128157f167f68eaad6662da2ccc96354155424b677e",
+  "assets": {
+    "ATTRIBUTION.md": "5261b3e7d7583762e9880e20aa890d2259bddb3ebd22a7d0bbd3033b94d46803",
+    "content-loaders.ts": "9a5621c0064f70c7078c7a23516ab02c21b94741ee4b69553c13d3ff9474f514",
+    "LICENSE-CONTENT": "1a9bbd8ceb5612794d13f6280a3f1624a6ad02c14bd70622faac20378e9ed931",
+    "mdx/cases/c-socket-echo.mdx": "3f550af2e40965ea08d7544488d85d7860726ec3068cdff63d56e77f25c9f5c2",
+    "mdx/cases/cuda-vector-add.mdx": "216544dd9d2ff20f320adf41742891848d31bc43204adcbba55da0212e09436c",
+    "mdx/cases/mpi-first-message.mdx": "76d2a1f095280de62666ed7aaf424ef6f9a7222346a1940ef224c2310e8c5b4f",
+    "mdx/cases/openmp-parallel-reduction.mdx": "8e7c302dfae3107da18d3db34301451d735332158e4a0c4c4906b52fe9b9cfef",
+    "mdx/cases/ring-allreduce-simulator.mdx": "0f7c057c31d275e4cd508a536bd1e3ce19071c5c324226aa9e0502c5a7da631b",
+    "mdx/lessons/find-slow-worker.zh-CN.mdx": "20982f3cb9a2c89b363d575a1d781e1a09542f87ccfdf4a09ce0364454606389"
+  }
+}

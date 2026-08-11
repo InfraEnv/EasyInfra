@@ -33,14 +33,14 @@ export function SearchDialog({ compact = false }: { compact?: boolean }) {
     <>
       <button className={compact ? "icon-button" : "search-trigger"} onClick={() => setOpen(true)} aria-label="打开站内搜索">
         <Search size={16} />
-        {compact ? null : <><span>搜索知识、工具与案例</span><kbd>⌘ K</kbd></>}
+        {compact ? null : <><span>搜索课程、知识、工具与案例</span><kbd>⌘ K</kbd></>}
       </button>
       {open ? (
         <div className="dialog-backdrop" role="presentation" onMouseDown={() => setOpen(false)}>
           <section className="search-dialog" role="dialog" aria-modal="true" aria-label="站内搜索" onMouseDown={(event) => event.stopPropagation()}>
             <div className="search-input-row">
               <Search size={19} aria-hidden="true" />
-              <input ref={inputRef} value={query} onChange={(event) => setQuery(event.target.value)} placeholder="例如：AllReduce、CUDA、NUMA…" aria-label="搜索内容" />
+              <input ref={inputRef} value={query} onChange={(event) => setQuery(event.target.value)} placeholder="例如：Slow Worker、AllReduce、CUDA…" aria-label="搜索内容" />
               <button className="icon-button" onClick={() => setOpen(false)} aria-label="关闭搜索"><X size={18} /></button>
             </div>
             <div className="search-results" aria-live="polite">
@@ -56,4 +56,3 @@ export function SearchDialog({ compact = false }: { compact?: boolean }) {
     </>
   );
 }
-

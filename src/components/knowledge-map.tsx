@@ -23,11 +23,22 @@ export function KnowledgeMap() {
   const [query, setQuery] = useState("");
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [mobileMode, setMobileMode] = useState<"list" | "map">("list");
+  const [flowTheme, setFlowTheme] = useState<"dark" | "light">("dark");
+
+  useEffect(() => {
+    const updateTheme = () => setFlowTheme(document.documentElement.dataset.theme === "light" ? "light" : "dark");
+    updateTheme();
+    window.addEventListener("easyinfra-theme-change", updateTheme);
+    const observer = new MutationObserver(updateTheme);
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    return () => { window.removeEventListener("easyinfra-theme-change", updateTheme); observer.disconnect(); };
+  }, []);
 
   useEffect(() => {
     const timer = window.setTimeout(() => {
-      const id = new URLSearchParams(window.location.search).get("node");
-      if (id && knowledgeNodes.some((item) => item.id === id)) setSelectedId(id);
+      const slug = new URLSearchParams(window.location.search).get("node");
+      const selected = slug ? knowledgeNodes.find((item) => item.slug === slug) : undefined;
+      if (selected) setSelectedId(selected.id);
     }, 0);
     return () => window.clearTimeout(timer);
   }, []);
@@ -49,7 +60,7 @@ export function KnowledgeMap() {
   }));
   const edges: Edge[] = knowledgeNodes.flatMap((node) => node.prerequisites.map((source) => ({
     id: `${source}-${node.id}`, source, target: node.id, type: "smoothstep", animated: Boolean(selectedId && related?.has(source) && related?.has(node.id)),
-    style: { stroke: selectedId && related?.has(source) && related?.has(node.id) ? "#c8ff45" : "#3b414b", opacity: visibleIds.has(source) && visibleIds.has(node.id) ? 1 : 0 },
+    style: { stroke: selectedId && related?.has(source) && related?.has(node.id) ? (flowTheme === "light" ? "#147c66" : "#72c7a7") : (flowTheme === "light" ? "#9cabb6" : "#52616d"), opacity: visibleIds.has(source) && visibleIds.has(node.id) ? 1 : 0 },
   }))).filter((edge) => visibleIds.has(edge.source) && visibleIds.has(edge.target));
 
   const selected = knowledgeNodes.find((node) => node.id === selectedId) ?? null;
@@ -63,8 +74,8 @@ export function KnowledgeMap() {
       </div>
 
       <div className={`map-canvas ${mobileMode === "map" ? "mobile-visible" : ""}`}>
-        <ReactFlow nodes={nodes} edges={edges} onNodeClick={(_, node) => setSelectedId(node.id)} nodesDraggable={false} nodesConnectable={false} elementsSelectable fitView minZoom={0.25} maxZoom={1.6} colorMode="dark" aria-label="AI Infra 知识关系图">
-          <Background color="#242932" gap={24}/><Controls showInteractive={false}/><MiniMap nodeColor={(node) => String(node.style?.borderColor ?? "#c8ff45")} maskColor="rgba(8,10,12,.78)"/>
+        <ReactFlow nodes={nodes} edges={edges} onNodeClick={(_, node) => setSelectedId(node.id)} nodesDraggable={false} nodesConnectable={false} elementsSelectable fitView minZoom={0.25} maxZoom={1.6} colorMode={flowTheme} aria-label="AI Infra 知识关系图">
+          <Background color={flowTheme === "light" ? "#c5d0d8" : "#2c3945"} gap={24}/><Controls showInteractive={false}/><MiniMap nodeColor={(node) => String(node.style?.borderColor ?? (flowTheme === "light" ? "#147c66" : "#72c7a7"))} maskColor={flowTheme === "light" ? "rgba(238,242,245,.76)" : "rgba(8,10,12,.78)"}/>
         </ReactFlow>
         <div className="map-legend">拖动空白区域移动 · 滚轮缩放 · 点击节点查看详情</div>
       </div>
@@ -84,9 +95,9 @@ export function KnowledgeMap() {
             <p className="eyebrow" style={{ color: layerLabels[selected.layer].color }}>{layerLabels[selected.layer].en}</p><h2>{selected.label}</h2><p className="english-title">{selected.englishLabel}</p><p className="detail-lede">{selected.summary}</p>
             <section><h3>为什么重要</h3><p>{selected.why}</p></section>
             <section className="relation-columns"><div><h3>前置知识</h3>{selected.prerequisites.length ? selected.prerequisites.map((id) => <button key={id} onClick={() => setSelectedId(id)}>{knowledgeNodes.find((node) => node.id === id)?.label}<ArrowRight size={13}/></button>) : <span>从这里开始</span>}</div><div><h3>后续知识</h3>{selected.next.length ? selected.next.slice(0, 8).map((id) => <button key={id} onClick={() => setSelectedId(id)}>{knowledgeNodes.find((node) => node.id === id)?.label}<ArrowRight size={13}/></button>) : <span>应用终点</span>}</div></section>
-            {selected.resourceIds.length ? <section><h3><BookOpen size={15}/>关联学习</h3><div className="tag-list">{selected.resourceIds.map((id) => <Link key={id} href={`/learn/?topic=${id}`}>{learningTopics.find((item) => item.id === id)?.title ?? id}</Link>)}</div></section> : null}
-            {selected.toolIds.length ? <section><h3><Boxes size={15}/>相关软件</h3><div className="tag-list">{selected.toolIds.map((id) => <Link key={id} href={`/stack/?tool=${id}`}>{softwareTools.find((item) => item.slug === id)?.name ?? id}</Link>)}</div></section> : null}
-            {selected.caseIds.length ? <section><h3>可执行案例</h3><div className="resource-list">{selected.caseIds.map((id) => { const item = caseStudies.find((entry) => entry.slug === id); return item ? <Link key={id} href={`/cases/${id}/`}><div><strong>{item.title}</strong><small>{item.duration} · {item.hardware}</small></div><ArrowRight size={15}/></Link> : null; })}</div></section> : null}
+            {selected.resourceIds.length ? <section><h3><BookOpen size={15}/>关联学习</h3><div className="tag-list">{selected.resourceIds.map((id) => { const topic = learningTopics.find((item) => item.id === id); return topic ? <Link key={id} href={`/learn/?topic=${topic.slug}`}>{topic.title}</Link> : null; })}</div></section> : null}
+            {selected.toolIds.length ? <section><h3><Boxes size={15}/>相关软件</h3><div className="tag-list">{selected.toolIds.map((id) => { const tool = softwareTools.find((item) => item.id === id); return tool ? <Link key={id} href={`/stack/?tool=${tool.slug}`}>{tool.name}</Link> : null; })}</div></section> : null}
+            {selected.caseIds.length ? <section><h3>可执行案例</h3><div className="resource-list">{selected.caseIds.map((id) => { const item = caseStudies.find((entry) => entry.id === id); return item ? <Link key={id} href={`/cases/${item.slug}/`}><div><strong>{item.title}</strong><small>{item.duration} · {item.hardware}</small></div><ArrowRight size={15}/></Link> : null; })}</div></section> : null}
           </aside>
         </div>
       ) : null}

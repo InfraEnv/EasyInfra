@@ -21,6 +21,7 @@ export interface ResourceLink {
 
 export interface LearningTopic {
   id: string;
+  slug: string;
   title: string;
   englishTitle: string;
   stage: Stage;
@@ -44,6 +45,7 @@ export type KnowledgeLayer =
 
 export interface KnowledgeNode {
   id: string;
+  slug: string;
   label: string;
   englishLabel: string;
   layer: KnowledgeLayer;
@@ -79,6 +81,7 @@ export type SoftwareEcosystem =
   | "cloud-native";
 
 export interface SoftwareTool {
+  id: string;
   slug: string;
   name: string;
   category: SoftwareCategory;
@@ -97,7 +100,9 @@ export interface SoftwareTool {
 }
 
 export interface CaseMetadata {
+  id: string;
   slug: string;
+  bodyAsset: string;
   title: string;
   englishTitle: string;
   category: "systems" | "parallel" | "gpu" | "communication";
@@ -110,4 +115,3 @@ export interface CaseMetadata {
   prerequisiteIds: string[];
   toolIds: string[];
 }
-

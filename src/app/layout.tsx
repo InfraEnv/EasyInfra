@@ -14,6 +14,20 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const themeInitializer = `(() => {
+  try {
+    const stored = localStorage.getItem("easyinfra-theme");
+    const theme = stored === "light" || stored === "dark"
+      ? stored
+      : (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    document.documentElement.dataset.theme = theme;
+    document.documentElement.style.colorScheme = theme;
+  } catch (_) {
+    document.documentElement.dataset.theme = "dark";
+    document.documentElement.style.colorScheme = "dark";
+  }
+})();`;
+
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
   title: { default: "EasyInfra — AI Infra 与 HPC 交互式学习入口", template: "%s · EasyInfra" },
@@ -28,7 +42,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html
       lang="zh-CN"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      suppressHydrationWarning
     >
+      <head><script dangerouslySetInnerHTML={{ __html: themeInitializer }} /></head>
       <body className="min-h-full flex flex-col">
         <a className="skip-link" href="#main-content">跳到主要内容</a>
         <SiteHeader />{children}<SiteFooter />

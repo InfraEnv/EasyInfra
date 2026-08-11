@@ -1,0 +1,509 @@
+{
+  "knowledge": {
+    "python": {
+      "position": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    "c-cpp": {
+      "position": {
+        "x": 0,
+        "y": 128
+      }
+    },
+    "linux": {
+      "position": {
+        "x": 0,
+        "y": 256
+      }
+    },
+    "shell": {
+      "position": {
+        "x": 0,
+        "y": 384
+      }
+    },
+    "git": {
+      "position": {
+        "x": 0,
+        "y": 512
+      }
+    },
+    "data-structures": {
+      "position": {
+        "x": 0,
+        "y": 640
+      }
+    },
+    "algorithms": {
+      "position": {
+        "x": 0,
+        "y": 768
+      }
+    },
+    "computer-architecture": {
+      "position": {
+        "x": 0,
+        "y": 896
+      }
+    },
+    "memory-model": {
+      "position": {
+        "x": 0,
+        "y": 1024
+      }
+    },
+    "networking": {
+      "position": {
+        "x": 0,
+        "y": 1152
+      }
+    },
+    "socket": {
+      "position": {
+        "x": 0,
+        "y": 1280
+      }
+    },
+    "process": {
+      "position": {
+        "x": 340,
+        "y": 0
+      }
+    },
+    "thread": {
+      "position": {
+        "x": 340,
+        "y": 128
+      }
+    },
+    "synchronization": {
+      "position": {
+        "x": 340,
+        "y": 256
+      }
+    },
+    "memory-hierarchy": {
+      "position": {
+        "x": 340,
+        "y": 384
+      }
+    },
+    "cache-coherence": {
+      "position": {
+        "x": 340,
+        "y": 512
+      }
+    },
+    "numa": {
+      "position": {
+        "x": 340,
+        "y": 640
+      }
+    },
+    "compiler": {
+      "position": {
+        "x": 340,
+        "y": 768
+      }
+    },
+    "build-system": {
+      "position": {
+        "x": 340,
+        "y": 896
+      }
+    },
+    "abi": {
+      "position": {
+        "x": 340,
+        "y": 1024
+      }
+    },
+    "filesystem": {
+      "position": {
+        "x": 340,
+        "y": 1152
+      }
+    },
+    "io-path": {
+      "position": {
+        "x": 340,
+        "y": 1280
+      }
+    },
+    "profiling": {
+      "position": {
+        "x": 340,
+        "y": 1408
+      }
+    },
+    "observability": {
+      "position": {
+        "x": 340,
+        "y": 1536
+      }
+    },
+    "parallel-models": {
+      "position": {
+        "x": 680,
+        "y": 0
+      }
+    },
+    "performance-model": {
+      "position": {
+        "x": 680,
+        "y": 128
+      }
+    },
+    "roofline": {
+      "position": {
+        "x": 680,
+        "y": 256
+      }
+    },
+    "shared-memory": {
+      "position": {
+        "x": 680,
+        "y": 384
+      }
+    },
+    "openmp": {
+      "position": {
+        "x": 680,
+        "y": 512
+      }
+    },
+    "distributed-memory": {
+      "position": {
+        "x": 680,
+        "y": 640
+      }
+    },
+    "mpi": {
+      "position": {
+        "x": 680,
+        "y": 768
+      }
+    },
+    "collectives": {
+      "position": {
+        "x": 680,
+        "y": 896
+      }
+    },
+    "gpu-architecture": {
+      "position": {
+        "x": 680,
+        "y": 1024
+      }
+    },
+    "cuda": {
+      "position": {
+        "x": 680,
+        "y": 1152
+      }
+    },
+    "kernel": {
+      "position": {
+        "x": 680,
+        "y": 1280
+      }
+    },
+    "gpu-memory": {
+      "position": {
+        "x": 680,
+        "y": 1408
+      }
+    },
+    "gpu-profiling": {
+      "position": {
+        "x": 680,
+        "y": 1536
+      }
+    },
+    "distributed-systems": {
+      "position": {
+        "x": 1020,
+        "y": 0
+      }
+    },
+    "fault-tolerance": {
+      "position": {
+        "x": 1020,
+        "y": 128
+      }
+    },
+    "topology": {
+      "position": {
+        "x": 1020,
+        "y": 256
+      }
+    },
+    "interconnect": {
+      "position": {
+        "x": 1020,
+        "y": 384
+      }
+    },
+    "rdma": {
+      "position": {
+        "x": 1020,
+        "y": 512
+      }
+    },
+    "infiniband-roce": {
+      "position": {
+        "x": 1020,
+        "y": 640
+      }
+    },
+    "storage": {
+      "position": {
+        "x": 1020,
+        "y": 768
+      }
+    },
+    "scheduler": {
+      "position": {
+        "x": 1020,
+        "y": 896
+      }
+    },
+    "slurm": {
+      "position": {
+        "x": 1020,
+        "y": 1024
+      }
+    },
+    "kubernetes": {
+      "position": {
+        "x": 1020,
+        "y": 1152
+      }
+    },
+    "pytorch": {
+      "position": {
+        "x": 1360,
+        "y": 0
+      }
+    },
+    "operator-library": {
+      "position": {
+        "x": 1360,
+        "y": 128
+      }
+    },
+    "nccl": {
+      "position": {
+        "x": 1360,
+        "y": 256
+      }
+    },
+    "distributed-training": {
+      "position": {
+        "x": 1360,
+        "y": 384
+      }
+    },
+    "ddp": {
+      "position": {
+        "x": 1360,
+        "y": 512
+      }
+    },
+    "model-parallelism": {
+      "position": {
+        "x": 1360,
+        "y": 640
+      }
+    },
+    "fsdp-zero": {
+      "position": {
+        "x": 1360,
+        "y": 768
+      }
+    },
+    "pipeline-parallel": {
+      "position": {
+        "x": 1360,
+        "y": 896
+      }
+    },
+    "inference-engine": {
+      "position": {
+        "x": 1360,
+        "y": 1024
+      }
+    },
+    "serving": {
+      "position": {
+        "x": 1360,
+        "y": 1152
+      }
+    }
+  },
+  "software": {
+    "gcc": {
+      "iconSlug": "gnu",
+      "brandColor": "#a42e2b"
+    },
+    "clang": {
+      "iconSlug": "llvm",
+      "brandColor": "#5c6bc0"
+    },
+    "llvm": {
+      "iconSlug": "llvm",
+      "brandColor": "#262d3a"
+    },
+    "nvcc": {
+      "iconSlug": "nvidia",
+      "brandColor": "#76b900"
+    },
+    "cmake": {
+      "iconSlug": "cmake",
+      "brandColor": "#064f8c"
+    },
+    "make": {
+      "iconSlug": "gnu",
+      "brandColor": "#7a6248"
+    },
+    "ninja": {
+      "iconSlug": "ninja",
+      "brandColor": "#4f87c2"
+    },
+    "openmp": {
+      "brandColor": "#f5a623"
+    },
+    "mpi": {
+      "brandColor": "#6b8afd"
+    },
+    "openmpi": {
+      "brandColor": "#4665a8"
+    },
+    "mpich": {
+      "brandColor": "#dc6b2f"
+    },
+    "cuda": {
+      "iconSlug": "nvidia",
+      "brandColor": "#76b900"
+    },
+    "rocm": {
+      "iconSlug": "amd",
+      "brandColor": "#ed1c24"
+    },
+    "oneapi": {
+      "iconSlug": "intel",
+      "brandColor": "#0068b5"
+    },
+    "triton": {
+      "brandColor": "#9d7cf4"
+    },
+    "nccl": {
+      "iconSlug": "nvidia",
+      "brandColor": "#76b900"
+    },
+    "gloo": {
+      "brandColor": "#5b8def"
+    },
+    "ucx": {
+      "brandColor": "#5da399"
+    },
+    "libfabric": {
+      "brandColor": "#8557b5"
+    },
+    "horovod": {
+      "brandColor": "#ef6f6c"
+    },
+    "pytorch": {
+      "iconSlug": "pytorch",
+      "brandColor": "#ee4c2c"
+    },
+    "tensorflow": {
+      "iconSlug": "tensorflow",
+      "brandColor": "#ff6f00"
+    },
+    "jax": {
+      "iconSlug": "jax",
+      "brandColor": "#5a8dee"
+    },
+    "tensorrt": {
+      "iconSlug": "nvidia",
+      "brandColor": "#76b900"
+    },
+    "cudnn": {
+      "iconSlug": "nvidia",
+      "brandColor": "#76b900"
+    },
+    "cublas": {
+      "iconSlug": "nvidia",
+      "brandColor": "#76b900"
+    },
+    "cutlass": {
+      "iconSlug": "nvidia",
+      "brandColor": "#76b900"
+    },
+    "onednn": {
+      "iconSlug": "intel",
+      "brandColor": "#0068b5"
+    },
+    "vllm": {
+      "brandColor": "#61a8ff"
+    },
+    "tensorrt-llm": {
+      "iconSlug": "nvidia",
+      "brandColor": "#76b900"
+    },
+    "docker": {
+      "iconSlug": "docker",
+      "brandColor": "#2496ed"
+    },
+    "apptainer": {
+      "brandColor": "#1b5e80"
+    },
+    "conda": {
+      "iconSlug": "anaconda",
+      "brandColor": "#44a833"
+    },
+    "micromamba": {
+      "brandColor": "#88b04b"
+    },
+    "nsight-systems": {
+      "iconSlug": "nvidia",
+      "brandColor": "#76b900"
+    },
+    "nsight-compute": {
+      "iconSlug": "nvidia",
+      "brandColor": "#76b900"
+    },
+    "perf": {
+      "brandColor": "#d6b04b"
+    },
+    "vtune": {
+      "iconSlug": "intel",
+      "brandColor": "#0068b5"
+    },
+    "prometheus": {
+      "iconSlug": "prometheus",
+      "brandColor": "#e6522c"
+    },
+    "grafana": {
+      "iconSlug": "grafana",
+      "brandColor": "#f46800"
+    },
+    "slurm": {
+      "brandColor": "#3c8dbc"
+    },
+    "kubernetes": {
+      "iconSlug": "kubernetes",
+      "brandColor": "#326ce5"
+    },
+    "ray": {
+      "iconSlug": "ray",
+      "brandColor": "#028cf0"
+    },
+    "volcano": {
+      "brandColor": "#4d83ff"
+    }
+  }
+}

@@ -17,7 +17,12 @@ export function LearningExplorer() {
     const timer = window.setTimeout(() => {
       const params = new URLSearchParams(window.location.search);
       const topic = params.get("topic");
-      if (topic) setSelected(learningTopics.find((item) => item.id === topic) ?? null);
+      const requestedDirection = params.get("direction");
+      if (topic) setSelected(learningTopics.find((item) => item.slug === topic) ?? null);
+      if (requestedDirection && requestedDirection in directionLabels) {
+        setMode("direction");
+        setDirection(requestedDirection as Direction);
+      }
     }, 0);
     return () => window.clearTimeout(timer);
   }, []);

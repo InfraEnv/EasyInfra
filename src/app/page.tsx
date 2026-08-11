@@ -1,13 +1,19 @@
-import { ArrowRight, ArrowUpRight, BookOpen, Boxes, Braces, GitFork, Network, Orbit, Route, Wrench } from "lucide-react";
+import { ArrowRight, ArrowUpRight, BookOpen, Boxes, Braces, FlaskConical, GitFork, Network, Orbit, Route, Wrench } from "lucide-react";
 import Link from "next/link";
 import { SearchDialog } from "@/components/search-dialog";
 import { TopologyPreview } from "@/components/topology-preview";
 import { caseStudies, knowledgeNodes, learningTopics, softwareTools, stageLabels } from "@/content";
+import type { Direction } from "@/content";
+import { chapterMap, courses, labForLesson, labs, lessonMap } from "@/content/courseware";
 
-const directions = ["并行编程", "HPC 基础", "GPU 计算", "分布式训练", "推理系统", "网络与集群"];
+const directions: Array<[Direction, string]> = [["parallel", "并行编程"], ["hpc", "HPC 基础"], ["gpu", "GPU 计算"], ["distributed-training", "分布式训练"], ["inference", "推理系统"], ["network-cluster", "网络与集群"]];
 const featuredSoftware = ["CUDA", "MPI", "NCCL", "PyTorch", "Slurm", "vLLM", "Docker", "Triton"];
 
 export default function Home() {
+  const featuredCourse = courses[0];
+  const featuredChapter = featuredCourse ? chapterMap.get(featuredCourse.chapterIds[0]) : undefined;
+  const featuredLesson = featuredChapter ? lessonMap.get(featuredChapter.lessonIds[0]) : undefined;
+  const featuredLab = featuredLesson ? labForLesson(featuredLesson) : undefined;
   return (
     <main id="main-content" className="home-shell">
       <section className="home-intro">
@@ -21,13 +27,13 @@ export default function Home() {
         <article className="bento-card bento-hero grid-blueprint">
           <div className="card-heading"><span className="module-index">SYSTEM MAP / 01</span><Route size={20} /></div>
           <div className="hero-card-body"><p className="eyebrow">FROM FOUNDATIONS TO PRODUCTION</p><h2>先知道自己在哪，<br />再决定下一步去哪。</h2><p>27 个学习主题被组织为三阶段、六方向；每一个入口都说明目标、成本与前置知识。</p></div>
-          <div className="metric-row"><div><strong>{learningTopics.length}</strong><span>学习主题</span></div><div><strong>{knowledgeNodes.length}</strong><span>知识节点</span></div><div><strong>{softwareTools.length}</strong><span>软件条目</span></div><div><strong>{caseStudies.length}</strong><span>完整案例</span></div></div>
+          <div className="metric-row"><div><strong>{learningTopics.length}</strong><span>学习主题</span></div><div><strong>{knowledgeNodes.length}</strong><span>知识节点</span></div><div><strong>{softwareTools.length}</strong><span>软件条目</span></div><div><strong>{courses.length}</strong><span>完整课程</span></div></div>
         </article>
 
         <Link href="/lab/" className="bento-card bento-topology">
-          <div className="card-heading"><span className="module-index">SIMULATION / 04</span><span className="coming-chip">COMING SOON</span></div>
+          <div className="card-heading"><span className="module-index">SIMULATION / 04</span><span className="coming-chip">LOCAL ALPHA · {featuredLab?.simulationLevel ?? `${labs.length} LAB`}</span></div>
           <TopologyPreview compact />
-          <div className="card-bottom"><div><h3>多机多卡模拟实验</h3><p>先在浏览器理解，再到本地模拟，最终接入真实集群。</p></div><ArrowRight size={18} /></div>
+          <div className="card-bottom"><div><h3>Find a Slow Worker</h3><p>真实 Ubuntu Shell；集群、GPU、网络与指标为 S2 行为模拟。</p></div><ArrowRight size={18} /></div>
         </Link>
 
         <article className="bento-card bento-search">
@@ -59,13 +65,19 @@ export default function Home() {
 
         <article className="bento-card bento-directions">
           <div className="card-heading"><span className="module-index">DIRECTIONS / 06</span><Braces size={19} /></div>
-          <div className="direction-cloud">{directions.map((item, index) => <Link key={item} href={`/learn/?direction=${index}`}>{String(index + 1).padStart(2, "0")}<span>{item}</span></Link>)}</div>
+          <div className="direction-cloud">{directions.map(([id, label], index) => <Link key={id} href={`/learn/?direction=${id}`}>{String(index + 1).padStart(2, "0")}<span>{label}</span></Link>)}</div>
         </article>
 
+        <Link href="/courses/" className="bento-card bento-course">
+          <div><span className="module-index">VERSIONED COURSES / {String(courses.length).padStart(2, "0")}</span><h3>{featuredCourse?.title ?? "完整课程"}</h3><p>{featuredCourse?.summary ?? "课程快照尚未同步。"}</p></div>
+          <div className="course-route-preview"><span>{featuredCourse?.englishTitle}</span><ArrowRight size={14}/><span>{featuredChapter?.englishTitle}</span><ArrowRight size={14}/><strong>{featuredLesson?.englishTitle}</strong></div>
+          <div><span className="coming-chip">LOCAL ALPHA · {featuredLab?.simulationLevel ?? "SYNCING"}</span><FlaskConical size={22}/></div>
+        </Link>
+
         <Link href="/cases/" className="bento-card bento-cases">
-          <div className="card-heading"><span className="module-index">CASE STUDIES / 05</span><Wrench size={19} /></div>
+          <div className="card-heading"><span className="module-index">CASE STUDIES / {String(caseStudies.length).padStart(2, "0")}</span><Wrench size={19} /></div>
           <div className="case-list">{caseStudies.map((item, index) => <div key={item.slug}><span>{String(index + 1).padStart(2, "0")}</span><strong>{item.title}</strong><small>{item.duration}</small></div>)}</div>
-          <div className="card-bottom"><div><h3>先做出一个东西</h3><p>每个案例都有代码、输出、错误和下一步。</p></div><ArrowRight size={18} /></div>
+          <div className="card-bottom"><div><h3>先做出一个东西</h3><p>五个独立案例保留原 URL、代码、输出、错误和下一步。</p></div><ArrowRight size={18} /></div>
         </Link>
 
         <a href="https://github.com/InfraEnv" target="_blank" rel="noreferrer" className="bento-card bento-github">

@@ -1,0 +1,28 @@
+{
+  "contentVersion": "0.1.0-alpha.0",
+  "defaultLocale": "zh-CN",
+  "integrity": {
+    "catalog/cases.json": "sha256-60b53435598ee8309f401b22beda9e0561cd3ed6a8ef2951e46c4f5ad6abbf57",
+    "catalog/concepts.json": "sha256-7fb953db6b7bbadd159e36fd2ca7fef259942656b35073b656439ac8ef8be0f2",
+    "catalog/tools.json": "sha256-b29b5958087cc0853e3964693829ec03300c975bb6001ff7cf72bb696e6e44c0",
+    "catalog/topics.json": "sha256-82a114a48714861715b9e70e1194119f92f244b0cf3f0154918829438d2d30f8",
+    "courses/ai-infra-operations/chapters/distributed-training-diagnostics.yaml": "sha256-d4626f4aef25003383b0e75f45aa80fea16f01ca8e3cb20a47aa7f154e139a95",
+    "courses/ai-infra-operations/course.yaml": "sha256-1cfd9bda6c5099920b479377ad9976eb8d9d3aa69625a0d1634225d744c4368a",
+    "courses/ai-infra-operations/lessons/find-slow-worker.yaml": "sha256-d8b43ce9162412feafdda604869606e3d98ba3dab0016bd28e92b21d544bd194",
+    "labs/find-slow-worker.yaml": "sha256-05b7c5af29a46882a29b8b3d0b7859f3be31fcae524fd598fb671c7f9f9207e8",
+    "LICENSE.md": "sha256-8fba940250276020b724e776bc4ac5bbb2bd1e24d514aed0878defc1a0dd2ede",
+    "manifest.yaml": "sha256-817ff4eeeb939cf7eedab8ffd80a905212fd9fd6ad9fc814a1ee3ee204785e41",
+    "mdx/cases/c-socket-echo.mdx": "sha256-3f550af2e40965ea08d7544488d85d7860726ec3068cdff63d56e77f25c9f5c2",
+    "mdx/cases/cuda-vector-add.mdx": "sha256-216544dd9d2ff20f320adf41742891848d31bc43204adcbba55da0212e09436c",
+    "mdx/cases/mpi-first-message.mdx": "sha256-76d2a1f095280de62666ed7aaf424ef6f9a7222346a1940ef224c2310e8c5b4f",
+    "mdx/cases/openmp-parallel-reduction.mdx": "sha256-8e7c302dfae3107da18d3db34301451d735332158e4a0c4c4906b52fe9b9cfef",
+    "mdx/cases/ring-allreduce-simulator.mdx": "sha256-0f7c057c31d275e4cd508a536bd1e3ce19071c5c324226aa9e0502c5a7da631b",
+    "mdx/lessons/find-slow-worker.zh-CN.mdx": "sha256-20982f3cb9a2c89b363d575a1d781e1a09542f87ccfdf4a09ce0364454606389",
+    "scenarios/slow-worker-bandwidth-drop.v1.yaml": "sha256-4b7e265b7f02f17d38a97aab0d0c0de6313aa967b145401ff015f047ba82b75f"
+  },
+  "schemaVersion": "1.0.0",
+  "supportedLocales": [
+    "zh-CN",
+    "en"
+  ]
+}

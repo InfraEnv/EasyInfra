@@ -4,14 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Breadcrumb } from "@/components/breadcrumb";
 import { caseStudies, caseStudyMap, difficultyLabels } from "@/content";
-
-const contentLoaders: Record<string, () => Promise<{ default: React.ComponentType }>> = {
-  "c-socket-echo": () => import("@/content/cases/c-socket-echo.mdx"),
-  "openmp-parallel-reduction": () => import("@/content/cases/openmp-parallel-reduction.mdx"),
-  "mpi-first-message": () => import("@/content/cases/mpi-first-message.mdx"),
-  "cuda-vector-add": () => import("@/content/cases/cuda-vector-add.mdx"),
-  "ring-allreduce-simulator": () => import("@/content/cases/ring-allreduce-simulator.mdx"),
-};
+import { caseContentLoaders } from "@/generated/curriculum/content-loaders";
 
 export const dynamicParams = false;
 export function generateStaticParams() { return caseStudies.map((item) => ({ slug: item.slug })); }
@@ -22,7 +15,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 }
 
 export default async function CaseDetailPage({ params }: { params: Promise<{ slug: string }> }) {
-  const { slug } = await params; const item = caseStudyMap.get(slug); const loader = contentLoaders[slug];
+  const { slug } = await params; const item = caseStudyMap.get(slug); const loader = caseContentLoaders[slug];
   if (!item || !loader) notFound();
   const { default: Content } = await loader();
   const index = caseStudies.findIndex((entry) => entry.slug === slug);
